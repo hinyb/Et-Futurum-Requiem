@@ -138,6 +138,14 @@ public abstract class MixinEntityPlayer extends EntityLivingBase implements IPos
         return this.etfu$pose.getEyeHeight() * etfu$getScale();
     }
 
+    @ModifyReturnValue(method = "getDefaultEyeHeight", at = @At("RETURN"), remap = false)
+    private float etfu$getDefaultEyeHeight(float origin) {
+        if (this.worldObj.isRemote) {
+            return origin * etfu$getScale();
+        }
+        return this.etfu$pose.getEyeHeight() * etfu$getScale();
+    }
+
     @Inject(method = "canTriggerWalking", at = @At("HEAD"), cancellable = true)
     private void etfu$suppressWalkingWhileSwimming(CallbackInfoReturnable<Boolean> cir) {
         if (this.etfu$isSwimming()) {
