@@ -1,6 +1,7 @@
 package ganymedes01.etfuturum.mixins.early.swimming.client;
 
 import com.mojang.authlib.GameProfile;
+import ganymedes01.etfuturum.configuration.configs.ConfigMixins;
 import ganymedes01.etfuturum.pose.IPlayerPose;
 import ganymedes01.etfuturum.pose.IPoseablePlayer;
 import ganymedes01.etfuturum.pose.PlayerPose;
@@ -78,7 +79,10 @@ public abstract class MixinEntityPlayerSP extends AbstractClientPlayer {
     @Inject(method = "isSneaking", at = @At("HEAD"), cancellable = true)
     private void etfu$useVisualCrouchingState(CallbackInfoReturnable<Boolean> cir) {
         if (SwimmingHooks.isEnabled()) {
-            cir.setReturnValue(((IPoseablePlayer) this).etfu$getPose() == PlayerPose.CROUCHING);
+            IPlayerPose pose = ((IPoseablePlayer) this).etfu$getPose();
+            if (ConfigMixins.enableModernSneaking || pose == PlayerPose.CROUCHING && !this.etfu$isActuallySneaking()) {
+                cir.setReturnValue(pose == PlayerPose.CROUCHING);
+            }
         }
     }
 

@@ -33,7 +33,7 @@ public class PlayerPose {
 
         @Override
         public boolean canApply(EntityPlayer player) {
-            return ((IPlayerSwimming) player).etfu$isActuallySneaking() && !player.capabilities.isFlying && !player.isOnLadder();
+            return ConfigMixins.enableModernSneaking && ((IPlayerSwimming) player).etfu$isActuallySneaking() && !player.capabilities.isFlying && !player.isOnLadder();
         }
 
         @Override
