@@ -24,7 +24,7 @@ public abstract class MixinEntityClientPlayerMP {
     @Inject(method = "onUpdate", at = @At("HEAD"))
     private void updateYOffset(CallbackInfo ci) {
         IPoseablePlayer p = (IPoseablePlayer) this;
-        float targetYOffset = (PlayerPose.STANDING.getEyeHeight() - p.etfu$getPose().getEyeHeight()) * p.etfu$getScale();
+        float targetYOffset = PlayerPose.STANDING.getEyeHeight() - p.etfu$getPose().getEyeHeight() * p.etfu$getScale();
         targetYOffset = Math.min(targetYOffset, 1.62f);
         if (targetYOffset == 0) {
             p.etfu$setCurrentYOffset(targetYOffset);
