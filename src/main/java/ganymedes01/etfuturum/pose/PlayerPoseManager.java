@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum.pose;
 
+import net.minecraft.client.entity.EntityOtherPlayerMP;
 import net.minecraft.entity.player.EntityPlayer;
 
 import java.util.ArrayList;
@@ -27,7 +28,7 @@ public class PlayerPoseManager {
             }
         }
         if (deserdPose == null) deserdPose = PlayerPose.STANDING;
-        if (player.noClip || player.isRiding() || isPoseClear(player, deserdPose)) {
+        if (player.noClip && !(player instanceof EntityOtherPlayerMP) || player.isRiding() || isPoseClear(player, deserdPose)) {
             return deserdPose;
         }
         for (int i = poses.size() - 1; i >= 0; i--) {
